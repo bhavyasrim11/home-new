@@ -437,7 +437,7 @@ className="px-5 py-2 lg:px-7 lg:py-3 font-semibold rounded-lg text-white shadow-
   </button>
 
   {/* TITLE */}
-  <h2 className="text-2xl font-extrabold tracking-tight text-gray-900">
+  <h2 className="text-2xl font-extrabold tracking-tight text-gray-900"> 
     Explore Countries
   </h2>
 

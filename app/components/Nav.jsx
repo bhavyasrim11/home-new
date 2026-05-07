@@ -10,14 +10,20 @@ import { ChevronDown } from "lucide-react";
 export default function Navbar() {
   const pathname = usePathname();
   const [showStudy, setShowStudy] = useState(false);
+  const [showResume, setShowResume] = useState(false);
   const [mobileStudyOpen, setMobileStudyOpen] = useState(false);
+  const [mobileResumeOpen, setMobileResumeOpen] = useState(false);
 
-  const dropdownRef = useRef(null);
+  const studyDropdownRef = useRef(null);
+  const resumeDropdownRef = useRef(null);
 
   useEffect(() => {
     function handleClickOutside(e) {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+      if (studyDropdownRef.current && !studyDropdownRef.current.contains(e.target)) {
         setShowStudy(false);
+      }
+      if (resumeDropdownRef.current && !resumeDropdownRef.current.contains(e.target)) {
+        setShowResume(false);
       }
     }
     document.addEventListener("mousedown", handleClickOutside);
@@ -60,6 +66,25 @@ export default function Navbar() {
     { name: "UAE", path: "/study-abroad/uae" },
     { name: "Norway", path: "/study-abroad/norway" },
     { name: "Sweden", path: "/study-abroad/sweden" },
+  ];
+
+  const resumemarketingSubPages = [
+    { name: "Canada", path: "/resume-marketing/canada" },
+    { name: "Germany", path: "/resume-marketing/germany" },
+    { name: "USA", path: "/resume-marketing/usa" },
+    { name: "Australia", path: "/resume-marketing/australia" },
+    { name: "UK", path: "/resume-marketing/uk" },
+    { name: "Denmark", path: "/resume-marketing/denmark" },
+    { name: "Ireland", path: "/resume-marketing/ireland" },
+    { name: "Dubai", path: "/resume-marketing/dubai" },
+    { name: "Austria", path: "/resume-marketing/austria" },
+    { name: "Singapore", path: "/resume-marketing/singapore" },
+    { name: "New Zealand", path: "/resume-marketing/new-zealand" },
+    { name: "Malaysia", path: "/resume-marketing/malaysia" },
+    { name: "Poland", path: "/resume-marketing/poland" },
+    { name: "Malta", path: "/resume-marketing/malta" },
+    { name: "Spain", path: "/resume-marketing/spain" },
+    { name: "Sweden", path: "/resume-marketing/sweden" },
   ];
 
   return (
@@ -136,36 +161,28 @@ export default function Navbar() {
             {menu.map((item) => {
               const isActive = pathname === item.path;
 
+              // --- STUDY ABROAD ---
               if (item.name === "Study Abroad") {
                 return (
                   <div
                     key={item.name}
-                    ref={dropdownRef}
+                    ref={studyDropdownRef}
                     className="relative flex items-center gap-1"
                   >
-                    {/* MAIN PAGE LINK */}
                     <Link
                       href="/study-abroad"
                       className={`relative text-[13px] lg:text-[15px] transition-colors cursor-pointer ${
-                        isActive
-                          ? "text-orange-500 font-semibold"
-                          : "hover:text-orange-500"
+                        isActive ? "text-orange-500 font-semibold" : "hover:text-orange-500"
                       }`}
                     >
                       {item.name}
                       <span className={`absolute left-0 -bottom-1 h-[2px] bg-orange-500 transition-all duration-300 ${isActive ? "w-full" : "w-0"}`} />
                     </Link>
-
-                    {/* ARROW */}
                     <ChevronDown
                       size={18}
-                      className={`cursor-pointer transition-transform duration-300 ${
-                        showStudy ? "rotate-180" : ""
-                      }`}
-                      onClick={() => setShowStudy(!showStudy)}
+                      className={`cursor-pointer transition-transform duration-300 ${showStudy ? "rotate-180" : ""}`}
+                      onClick={() => { setShowStudy(!showStudy); setShowResume(false); }}
                     />
-
-                    {/* DROPDOWN */}
                     {showStudy && (
                       <div className="absolute top-full left-0 mt-2 bg-white shadow-xl rounded-lg p-4 grid grid-cols-3 gap-2 w-[500px] z-50">
                         {studyabroadSubPages.map((sub) => (
@@ -184,6 +201,47 @@ export default function Navbar() {
                 );
               }
 
+              // --- RESUME MARKETING ---
+              if (item.name === "Resume Marketing") {
+                return (
+                  <div
+                    key={item.name}
+                    ref={resumeDropdownRef}
+                    className="relative flex items-center gap-1"
+                  >
+                    <Link
+                      href="/resume-marketing"
+                      className={`relative text-[13px] lg:text-[15px] transition-colors cursor-pointer ${
+                        isActive ? "text-orange-500 font-semibold" : "hover:text-orange-500"
+                      }`}
+                    >
+                      {item.name}
+                      <span className={`absolute left-0 -bottom-1 h-[2px] bg-orange-500 transition-all duration-300 ${isActive ? "w-full" : "w-0"}`} />
+                    </Link>
+                    <ChevronDown
+                      size={18}
+                      className={`cursor-pointer transition-transform duration-300 ${showResume ? "rotate-180" : ""}`}
+                      onClick={() => { setShowResume(!showResume); setShowStudy(false); }}
+                    />
+                    {showResume && (
+                      <div className="absolute top-full left-0 mt-2 bg-white shadow-xl rounded-lg p-4 grid grid-cols-3 gap-2 w-[380px] z-50">
+                        {resumemarketingSubPages.map((sub) => (
+                          <Link
+                            key={sub.name}
+                            href={sub.path}
+                            className="text-sm hover:text-orange-500"
+                            onClick={() => setShowResume(false)}
+                          >
+                            {sub.name}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              // --- DEFAULT ---
               return (
                 <Link
                   key={item.name}
@@ -218,11 +276,12 @@ export default function Navbar() {
         </div>
 
         {/* MOBILE MENU */}
-        <div className="mobile-menu md:hidden border-t border-gray-100 bg-white">
+        <div className="mobile-menu md:hidden border-t border-gray-100 bg-white overflow-y-auto max-h-[80vh]">
           <nav className="flex flex-col items-center gap-4 py-5 px-4">
             {menu.map((item) => {
               const isActive = pathname === item.path;
 
+              // --- MOBILE: STUDY ABROAD ---
               if (item.name === "Study Abroad") {
                 return (
                   <div key={item.name} className="w-full text-center">
@@ -241,14 +300,13 @@ export default function Navbar() {
                         className={`transition-transform ${mobileStudyOpen ? "rotate-180" : ""}`}
                       />
                     </div>
-
                     {mobileStudyOpen && (
                       <div className="mt-2 flex flex-col gap-1">
                         {studyabroadSubPages.map((sub) => (
                           <Link
                             key={sub.name}
                             href={sub.path}
-                            className="text-sm text-gray-600"
+                            className="text-sm text-gray-600 hover:text-orange-500"
                             onClick={() => setMobileStudyOpen(false)}
                           >
                             {sub.name}
@@ -260,6 +318,44 @@ export default function Navbar() {
                 );
               }
 
+              // --- MOBILE: RESUME MARKETING ---
+              if (item.name === "Resume Marketing") {
+                return (
+                  <div key={item.name} className="w-full text-center">
+                    <div
+                      className="flex items-center justify-center gap-2"
+                      onClick={() => setMobileResumeOpen(!mobileResumeOpen)}
+                    >
+                      <Link
+                        href={item.path}
+                        className={`text-[15px] font-medium transition-colors ${isActive ? "text-orange-500" : "text-gray-700 hover:text-orange-500"}`}
+                      >
+                        {item.name}
+                      </Link>
+                      <ChevronDown
+                        size={16}
+                        className={`transition-transform ${mobileResumeOpen ? "rotate-180" : ""}`}
+                      />
+                    </div>
+                    {mobileResumeOpen && (
+                      <div className="mt-2 flex flex-col gap-1">
+                        {resumemarketingSubPages.map((sub) => (
+                          <Link
+                            key={sub.name}
+                            href={sub.path}
+                            className="text-sm text-gray-600 hover:text-orange-500"
+                            onClick={() => setMobileResumeOpen(false)}
+                          >
+                            {sub.name}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              // --- MOBILE: DEFAULT ---
               return (
                 <Link
                   key={item.name}
